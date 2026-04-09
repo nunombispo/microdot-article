@@ -26,24 +26,76 @@ def index(_request):
     <title>Charge Dashboard</title>
     <style>
       :root { color-scheme: light dark; }
-      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 20px; }
-      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
-      .card { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: 12px; }
-      .k { opacity: .75; font-size: 12px; letter-spacing: .02em; }
-      .v { font-size: 28px; font-weight: 650; margin-top: 6px; }
-      .status { margin: 12px 0 0; opacity: .8; font-size: 13px; }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.35;
+        display: grid;
+        place-items: center;
+        padding: 22px;
+        background:
+          radial-gradient(1200px 600px at 20% 0%, rgba(99, 102, 241, .20), transparent 60%),
+          radial-gradient(900px 600px at 90% 20%, rgba(16, 185, 129, .18), transparent 55%),
+          radial-gradient(900px 600px at 30% 100%, rgba(244, 63, 94, .10), transparent 55%),
+          linear-gradient(180deg, rgba(127,127,127,.06), rgba(127,127,127,.02));
+      }
+
+      .shell {
+        width: min(720px, 100%);
+        border: 1px solid rgba(127,127,127,.22);
+        border-radius: 18px;
+        padding: 18px;
+        background: rgba(255,255,255,.65);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 18px 50px rgba(0,0,0,.12);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .shell {
+          background: rgba(20,20,20,.55);
+          box-shadow: 0 18px 50px rgba(0,0,0,.35);
+        }
+      }
+
+      .title { margin: 0; font-size: 20px; font-weight: 750; letter-spacing: .01em; }
+      .sub { margin: 6px 0 0; opacity: .75; font-size: 13px; }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .card {
+        border: 1px solid rgba(127,127,127,.22);
+        border-radius: 14px;
+        padding: 14px 14px 12px;
+        background: rgba(127,127,127,.06);
+      }
+
+      .k { opacity: .75; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+      .v { font-size: 30px; font-weight: 800; margin-top: 8px; letter-spacing: -.02em; }
+      .status { margin: 14px 0 0; opacity: .85; font-size: 13px; }
       .bad { color: #b00020; }
     </style>
   </head>
   <body>
-    <h1 style="margin:0 0 10px;">Charge dashboard</h1>
-    <div class="grid">
-      <div class="card"><div class="k">Voltage</div><div class="v" id="voltage">—</div></div>
-      <div class="card"><div class="k">Current</div><div class="v" id="current">—</div></div>
-      <div class="card"><div class="k">Power</div><div class="v" id="power">—</div></div>
-      <div class="card"><div class="k">Updated</div><div class="v" id="updated">—</div></div>
-    </div>
-    <div class="status" id="status">Connecting…</div>
+    <main class="shell" role="main">
+      <h1 class="title">Charge dashboard</h1>
+      <div class="sub">Live readings from the INA219 sensor</div>
+
+      <div class="grid">
+        <div class="card"><div class="k">Voltage</div><div class="v" id="voltage">—</div></div>
+        <div class="card"><div class="k">Current</div><div class="v" id="current">—</div></div>
+        <div class="card"><div class="k">Power</div><div class="v" id="power">—</div></div>
+        <div class="card"><div class="k">Updated</div><div class="v" id="updated">—</div></div>
+      </div>
+      <div class="status" id="status">Connecting…</div>
+    </main>
 
     <script>
       const elV = document.getElementById('voltage');

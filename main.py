@@ -4,9 +4,31 @@ import network
 
 from web import app
 
-# Update these for your network.
-WIFI_SSID = "YOUR_WIFI_SSID"
-WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
+def _read_dotenv(path: str = ".env") -> dict:
+    env = {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            for raw in f:
+                line = raw.strip()
+                if not line or line.startswith("#"):
+                    continue
+                if "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                k = k.strip()
+                v = v.strip()
+                if (len(v) >= 2) and ((v[0] == v[-1]) and (v[0] in ("'", '"'))):
+                    v = v[1:-1]
+                env[k] = v
+    except OSError:
+        # No .env present (or can't read). Caller decides what to do.
+        return {}
+    return env
+
+
+_ENV = _read_dotenv()
+WIFI_SSID = _ENV.get("WIFI_SSID", "")
+WIFI_PASSWORD = _ENV.get("WIFI_PASSWORD", "")
 
 
 def connect_wifi(ssid: str, password: str, timeout_s: int = 20) -> str:
@@ -26,6 +48,8 @@ def connect_wifi(ssid: str, password: str, timeout_s: int = 20) -> str:
 
 
 def main() -> None:
+    if not WIFI_SSID or not WIFI_PASSWORD:
+        raise RuntimeError("Missing WIFI_SSID/WIFI_PASSWORD in .env")
     ip = connect_wifi(WIFI_SSID, WIFI_PASSWORD)
     print("Wi-Fi connected, IP:", ip)
     print("Open http://%s/ in a browser" % ip)

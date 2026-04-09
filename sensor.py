@@ -19,7 +19,7 @@ def _get_ina219() -> INA219:
         raise RuntimeError("This module is intended for MicroPython on ESP32-C3")
 
     # NOTE: Update pins to match your ESP32-C3 board wiring.
-    i2c = I2C(0, scl=Pin(4), sda=Pin(5), freq=400_000)
+    i2c = I2C(0, scl=Pin(9), sda=Pin(8), freq=400_000)
 
     # INA219 default I2C address is usually 0x40.
     _ina = INA219(i2c=i2c, address=0x40)
