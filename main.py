@@ -1,9 +1,8 @@
 import time
-
 import network
-
 from web import app
 
+# Read the .env file
 def _read_dotenv(path: str = ".env") -> dict:
     env = {}
     try:
@@ -26,11 +25,13 @@ def _read_dotenv(path: str = ".env") -> dict:
     return env
 
 
+# Get the Wi-Fi credentials from the .env file
 _ENV = _read_dotenv()
 WIFI_SSID = _ENV.get("WIFI_SSID", "")
 WIFI_PASSWORD = _ENV.get("WIFI_PASSWORD", "")
 
 
+# Connect to the Wi-Fi network
 def connect_wifi(ssid: str, password: str, timeout_s: int = 20) -> str:
     wlan = network.WLAN(network.STA_IF)
     wlan.active(True)
@@ -47,6 +48,7 @@ def connect_wifi(ssid: str, password: str, timeout_s: int = 20) -> str:
     return ip
 
 
+# Main function
 def main() -> None:
     if not WIFI_SSID or not WIFI_PASSWORD:
         raise RuntimeError("Missing WIFI_SSID/WIFI_PASSWORD in .env")
@@ -54,9 +56,8 @@ def main() -> None:
     print("Wi-Fi connected, IP:", ip)
     print("Open http://%s/ in a browser" % ip)
 
-    # Microdot listens on all interfaces by default.
+    # Start the Microdot server
     app.run(port=80, debug=False)
 
-
+# Run the main function
 main()
-

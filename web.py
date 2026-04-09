@@ -1,13 +1,15 @@
 import time
-
 from microdot import Microdot, Response
-
 from sensor import read_metrics
 
+#
+# Create the Microdot app
 app = Microdot()
+# Set the default content type for responses
 Response.default_content_type = "text/html; charset=utf-8"
 
 
+# Get the current time in milliseconds
 def _mono_ms() -> int:
     # MicroPython provides time.ticks_ms(); CPython doesn't.
     ticks_ms = getattr(time, "ticks_ms", None)
@@ -16,6 +18,7 @@ def _mono_ms() -> int:
     return int(time.time() * 1000)
 
 
+# Route for the root endpoint
 @app.route("/")
 def index(_request):
     return """<!doctype html>
@@ -142,6 +145,7 @@ def index(_request):
 """
 
 
+# Route for the metrics endpoint
 @app.route("/api/metrics")
 def api_metrics(_request):
     try:

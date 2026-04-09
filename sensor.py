@@ -1,15 +1,12 @@
-try:
-    from machine import I2C, Pin
-except ImportError:
-    I2C = None
-    Pin = None
-
+from machine import I2C, Pin
 from ina219 import INA219
 
 
+# Initialize the INA219 sensor (global variable)
 _ina = None
 
 
+# Get the INA219 sensor
 def _get_ina219() -> INA219:
     global _ina
     if _ina is not None:
@@ -27,6 +24,7 @@ def _get_ina219() -> INA219:
     return _ina
 
 
+# Read the metrics from the INA219 sensor
 def read_metrics() -> dict:
     ina = _get_ina219()
 
