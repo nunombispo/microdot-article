@@ -20,8 +20,8 @@ Small **MicroPython + Microdot** web dashboard that exposes INA219 power metrics
 
 Update the I2C pins in `sensor.py` to match your board wiring:
 
-- `scl=Pin(4)`
-- `sda=Pin(5)`
+- `scl=Pin(9)`
+- `sda=Pin(8)`
 
 If your INA219 uses a different address, update the `address` passed to `INA219(...)` in `sensor.py`.
 
